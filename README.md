@@ -1,4 +1,10 @@
-# mathewsgirls
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+    <img alt="mathewsgirls" src="assets/logo-light.svg" width="480">
+  </picture>
+</h1>
 
 **A ticket-to-PR pipeline for Claude Code, with you at every decision that matters.**
 
@@ -23,6 +29,28 @@ Sonya ◉ ─ Natasha ◉ ─ Marya·local ▶ ─ Marya·stage ○
   ◉  L3  Triage (your call)     fix C1 C2 W1
   ▶  L4  Fix loop
 ```
+
+## The ticket remembers, so your chat doesn't have to
+
+**Engineer A** (two monitors, forty open tabs) picks up **INV-212** on a Monday: *credit notes on the
+invoice page*. They type `/mathewsgirls INV-212`, and Sonya reads the ticket, walks the code, and asks three
+questions. Twenty minutes later the North Star is on the ticket, approved: the objective, six acceptance
+criteria and what is out of scope.
+
+On Tuesday yesterday's chat is closed, along with thirty-nine of the tabs. Engineer A doesn't scroll back
+through anything or paste a summary into a new chat. They type the same command, and Natasha picks up the
+approved plan and starts building where Sonya stopped.
+
+On Wednesday Marya finds two critical bugs. Engineer A picks which to fix, and the decision goes on the
+ticket. The PRs are linked there too.
+
+On Friday Engineer A is on leave, and someone asks **Engineer B** (one monitor, zero patience for status
+meetings) where INV-212 stands. Engineer B doesn't need A's chats, and doesn't need to message A on a beach.
+B opens the ticket and finds the North Star, every decision and why it was made, the PRs and the QA notes,
+in the place the team already looks.
+
+Nobody kept a Claude conversation alive. **The ticket is the memory:** the agents write what was decided onto
+the ticket as they go, and a fresh session picks up where the last one stopped.
 
 ## Install
 

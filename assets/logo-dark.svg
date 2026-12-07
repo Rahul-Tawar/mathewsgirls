@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 128" role="img" aria-labelledby="t d">
+  <title id="t">mathewsgirls</title>
+  <desc id="d">Three women linked by a line: Sonya plans, Natasha builds, Marya checks; Marya wears a check mark.</desc>
+  <path d="M42 62H116" stroke="#8FA8FF" stroke-width="5.04" stroke-linecap="round"/>
+  <path d="M116 62H190" stroke="#F2B45A" stroke-width="5.04" stroke-linecap="round"/>
+  <g transform="translate(14.00 34.00) scale(0.8750)">
+    <clipPath id="cdark0"><circle cx="32" cy="32" r="30"/></clipPath>
+    <circle cx="32" cy="32" r="30" fill="#8FA8FF"/>
+    <g clip-path="url(#cdark0)">
+      <g fill="#0D1117"><path d="M9 66C9 50 19 44 32 44S55 50 55 66z"/></g>
+      <rect x="28.5" y="33" width="7" height="12" rx="3" fill="#E0E7FF"/>
+      <circle cx="32" cy="27" r="9.5" fill="#E0E7FF"/>
+      <g fill="#0D1117"><circle cx="32" cy="13.5" r="5.5"/><path d="M22.4 25.6A9.8 9.8 0 0 1 41.6 25.6Q37 21 32 21.3Q27 21 22.4 25.6Z"/></g>
+    </g>
+  </g>
+  <g transform="translate(88.00 34.00) scale(0.8750)">
+    <clipPath id="cdark1"><circle cx="32" cy="32" r="30"/></clipPath>
+    <circle cx="32" cy="32" r="30" fill="#F2B45A"/>
+    <g clip-path="url(#cdark1)">
+      <g fill="#0D1117"><path d="M20.5 28a11.5 11.5 0 0 1 23 0v18h-23z"/><path d="M9 66C9 50 19 44 32 44S55 50 55 66z"/></g>
+      <rect x="28.5" y="33" width="7" height="12" rx="3" fill="#FBEAD1"/>
+      <circle cx="32" cy="27" r="9.5" fill="#FBEAD1"/>
+      <g fill="#0D1117"><path d="M22.4 25.6A9.8 9.8 0 0 1 41.6 25.6Q37 21 32 21.3Q27 21 22.4 25.6Z"/></g>
+    </g>
+  </g>
+  <g transform="translate(162.00 34.00) scale(0.8750)">
+    <clipPath id="cdark2"><circle cx="32" cy="32" r="30"/></clipPath>
+    <circle cx="32" cy="32" r="30" fill="#4FD1A5"/>
+    <g clip-path="url(#cdark2)">
+      <g fill="#0D1117"><path d="M20.8 28a11.2 11.2 0 0 1 22.4 0v7.5q0 2.5-2.5 2.5h-17.4q-2.5 0-2.5-2.5z"/><path d="M9 66C9 50 19 44 32 44S55 50 55 66z"/></g>
+      <rect x="28.5" y="33" width="7" height="12" rx="3" fill="#CEF2E6"/>
+      <circle cx="32" cy="27" r="9.5" fill="#CEF2E6"/>
+      <g fill="#0D1117"><path d="M22.4 25.6A9.8 9.8 0 0 1 41.6 25.6Q34.5 24.5 29.5 19.8Q26 23.8 22.4 25.6Z"/></g>
+    </g>
+  </g>
+  <circle cx="209.04" cy="81.04" r="10.90" fill="#0D1117"/><circle cx="209.04" cy="81.04" r="8.4" fill="#4FD1A5"/><path d="M205.12 81.32l2.80 2.80 5.23-5.79" fill="none" stroke="#0D1117" stroke-width="2.43" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="248" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="44" font-weight="700" letter-spacing="-1" fill="#E8ECF5">mathewsgirls</text>
+  <text x="250" y="98" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#9AA4B8">Sonya plans · Natasha builds · Marya QAs — you decide</text>
+</svg>
