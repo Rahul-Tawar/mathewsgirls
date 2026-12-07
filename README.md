@@ -144,3 +144,21 @@ gate on your behalf, and never put the sensitive data you list in `domain.md` in
 ## License
 
 MIT
+
+## P.S. Who are these girls?
+
+Sonya, Natasha and Marya are three of the girls of Leo Tolstoy's *War and Peace*, a book I adore. Tolstoy gave
+them over a thousand pages; I gave them a ticket queue.
+
+- **Sonya** (Sonya Rostova) grows up in the Rostov household as the poor cousin: the steady one, endlessly
+  loyal, always thinking about everyone else before herself. Exactly who you want writing the plan.
+- **Natasha** (Natasha Rostova) is pure energy. She can't hear music without moving: one night at "Uncle's"
+  hunting lodge she breaks into a Russian folk dance nobody ever taught her, and gets every step right. Of
+  course she's the one shipping code.
+- **Marya** (Princess Marya Bolkonskaya) survived geometry lessons from the strictest father in Russian
+  literature, and she examines her own conscience more thoroughly than any linter. Nothing gets past her.
+  Naturally, she does QA.
+
+And **mathewsgirls**? Do check it out yourself.
+
+No spoilers, I promise. Go read the book; the PRs can wait.
