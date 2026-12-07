@@ -1,0 +1,23 @@
+{
+  "name": "mathewsgirls",
+  "version": "0.1.0",
+  "description": "Ticket-to-PR pipeline for Claude Code: Sonya plans (North Star + sliced PRD), Natasha builds in worktrees, Marya reviews and QAs before and after deploy. Works with Linear, Jira, GitHub, GitLab or plain Markdown tickets, and any set of git repos.",
+  "author": {
+    "name": "Rahul Tawar",
+    "url": "https://github.com/rahul-tawar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pipeline",
+    "planning",
+    "code-review",
+    "qa",
+    "worktrees",
+    "linear",
+    "jira",
+    "github-issues",
+    "small-prs"
+  ],
+  "homepage": "https://github.com/rahul-tawar/mathewsgirls",
+  "repository": "https://github.com/rahul-tawar/mathewsgirls"
+}

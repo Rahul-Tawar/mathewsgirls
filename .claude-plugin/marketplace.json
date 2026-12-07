@@ -1,0 +1,16 @@
+{
+  "name": "mathewsgirls",
+  "owner": {
+    "name": "Rahul Tawar"
+  },
+  "metadata": {
+    "description": "The mathewsgirls ticket pipeline: plan, build and QA tickets end to end with Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "mathewsgirls",
+      "source": "./",
+      "description": "Plan \u2192 build \u2192 QA ticket pipeline (Sonya, Natasha, Marya) for any tracker and any repos."
+    }
+  ]
+}

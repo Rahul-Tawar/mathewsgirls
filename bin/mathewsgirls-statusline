@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Plugin bin/ entries are on the Bash tool's PATH while the plugin is enabled.
+SELF="${BASH_SOURCE[0]}"; while [ -L "$SELF" ]; do L="$(readlink "$SELF")"; case "$L" in /*) SELF="$L";; *) SELF="$(dirname "$SELF")/$L";; esac; done
+S="$(cd "$(dirname "$SELF")/../shared/scripts" && pwd)"
+exec bash "$S/mg-statusline.sh" "$@"

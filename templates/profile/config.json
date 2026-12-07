@@ -1,0 +1,33 @@
+{
+  "name": "My project",
+  "user": "",
+  "tracker": {
+    "kind": "linear",
+    "ticket_pattern": "^[A-Z][A-Z0-9]+-[0-9]+$"
+  },
+  "branch": {
+    "types": ["feature", "bugfix", "hotfix"],
+    "hotfix_type": "hotfix"
+  },
+  "worktrees_dir": ".worktrees",
+  "size_budget": { "prod_loc": 400, "prod_files": 10, "modules": 2 },
+  "repos": {
+    "api": {
+      "dir": "my-api",
+      "base": "main",
+      "hotfix_base": "main",
+      "pr_target": "main",
+      "remote": "origin",
+      "setup": ["npm ci --no-audit --no-fund"],
+      "link": [".env"],
+      "qa_mode": "full",
+      "stage": true
+    }
+  },
+  "qa": {
+    "local_up": "",
+    "local_down": "",
+    "local_status": "",
+    "browser": "auto"
+  }
+}

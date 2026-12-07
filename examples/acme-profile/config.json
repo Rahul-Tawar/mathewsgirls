@@ -1,0 +1,67 @@
+{
+  "name": "Acme Invoicing",
+  "user": "Sam",
+  "tracker": {
+    "kind": "jira",
+    "ticket_pattern": "^INV-[0-9]+$"
+  },
+  "branch": {
+    "types": [
+      "feature",
+      "bugfix",
+      "hotfix"
+    ],
+    "hotfix_type": "hotfix"
+  },
+  "worktrees_dir": ".worktrees",
+  "size_budget": {
+    "prod_loc": 400,
+    "prod_files": 10,
+    "modules": 2
+  },
+  "repos": {
+    "api": {
+      "dir": "acme-api",
+      "base": "develop",
+      "hotfix_base": "main",
+      "pr_target": "develop",
+      "setup": [],
+      "link": [
+        ".env",
+        "node_modules"
+      ],
+      "qa_mode": "full",
+      "stage": true
+    },
+    "web": {
+      "dir": "acme-web",
+      "base": "develop",
+      "hotfix_base": "main",
+      "pr_target": "develop",
+      "setup": [
+        "npm ci --no-audit --no-fund"
+      ],
+      "link": [
+        ".env.local"
+      ],
+      "qa_mode": "full",
+      "stage": true
+    },
+    "cli": {
+      "dir": "acme-cli",
+      "base": "main",
+      "pr_target": "main",
+      "setup": [
+        "npm ci --no-audit --no-fund"
+      ],
+      "qa_mode": "skip",
+      "stage": false
+    }
+  },
+  "qa": {
+    "local_up": "make -C acme-api qa-up TICKET={ticket} API_WT={worktree:api} WEB_WT={worktree:web}",
+    "local_down": "make -C acme-api qa-down TICKET={ticket}",
+    "local_status": "make -C acme-api qa-status TICKET={ticket}",
+    "browser": "playwright"
+  }
+}

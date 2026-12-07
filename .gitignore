@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+# a profile in this repo would be yours, not the plugin's
+/.mathewsgirls/

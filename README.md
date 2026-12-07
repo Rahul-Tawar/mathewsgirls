@@ -1,0 +1,118 @@
+# mathewsgirls
+
+**A ticket-to-PR pipeline for Claude Code, with you at every decision that matters.**
+
+Three agents take a ticket from your tracker to merged, QA'd code:
+
+| | Agent | Does | Stops for you at |
+|---|---|---|---|
+| 🧭 | **Sonya** — planner | fetches the ticket, finds every real call-site, explains unfamiliar concepts, writes a testable **North Star**, designs with your repo's own patterns, splits the work into **small PRs** | concepts, North Star, any new pattern, the plan |
+| 🛠 | **Natasha** — coder | cuts strict branches into **git worktrees** across repos, implements task by task with tests, self-checks against a clean baseline | any change to the North Star, an over-budget PR |
+| 🔍 | **Marya** — QA | parallel code review + validators, fixes only what you pick, functional + real-UI QA, opens PRs with a "where to look" map; after deploy, proves it's live and probes it | which findings to fix, which bugs to fix |
+
+It works with **any ticket system** — Linear, Jira, GitHub Issues, GitLab Issues, or plain Markdown files —
+and **any set of git repos**. Everything specific to your project lives in a small **profile** you own.
+
+```
+mathewsgirls · INV-212 · Marya · local (pre-stage)  ▶ running
+Sonya ◉ ─ Natasha ◉ ─ Marya·local ▶ ─ Marya·stage ○
+███████████████░░░░░░░░░ 5/8  12m 40s  ·  Credit notes on the invoice page
+  ◉  L0  Ticket & branches
+  ◉  L1  North Star
+  ◉  L2  Code review            2 critical · 3 warnings · 1 nit
+  ◉  L3  Triage (your call)     fix C1 C2 W1
+  ▶  L4  Fix loop
+```
+
+## Install
+
+```bash
+claude plugin marketplace add rahul-tawar/mathewsgirls
+claude plugin install mathewsgirls@mathewsgirls
+```
+(or `/plugin marketplace add …` and `/plugin install …` inside Claude Code)
+
+**Requires:** [Bun](https://bun.sh) (the state and progress scripts), `git`, `jq`, and for PRs the
+[`gh`](https://cli.github.com) CLI (or `glab` for GitLab). Tracker tools: the Linear or Atlassian MCP
+server for Linear/Jira; `gh`/`glab` for GitHub/GitLab issues; nothing for Markdown tickets.
+Optional: any browser-automation tool (Playwright MCP, Claude in Chrome, gstack browse) for UI QA.
+
+## Set up a project (once)
+
+In the folder that holds your repo checkouts:
+```
+/mathewsgirls:mg-setup
+```
+It inspects your repos, asks about your tracker, branches and environments, and writes a profile:
+
+```
+my-workspace/
+├── .mathewsgirls/           ← your profile (commit it somewhere private; it holds no secrets)
+│   ├── config.json          tracker, branch types, repos (base, PR target, setup), size budget
+│   ├── repos.md             check/test commands, what never to run, house-pattern docs
+│   ├── domain.md            sensitive data, money, tenancy, migrations, glossary, edge cases
+│   ├── environments.md      your dev ports, the local QA stack, staging, release flow
+│   ├── lessons.md           review checks learned from your own past defects
+│   └── tracker.md           team/project names, issue types, custom fields
+├── api/                     ← your repos
+└── web/
+```
+See [`examples/acme-profile/`](examples/acme-profile) for a filled-in (fictional) one, and
+[`templates/profile/`](templates/profile) for the blanks.
+
+## Use
+
+```
+/mathewsgirls:mathewsgirls ENG-123      # the whole pipeline; re-run it to resume
+/mathewsgirls:sonya ENG-123             # just plan
+/mathewsgirls:natasha ENG-123           # just build the approved plan
+/mathewsgirls:marya local ENG-123       # review + QA before the PR
+/mathewsgirls:marya stage ENG-123       # QA after it deploys
+```
+Ticket keys are whatever your tracker uses: `ENG-123`, `PROJ-7`, `#4821`, `T-3`.
+
+Watch a fake run without touching anything: `mathewsgirls-demo` (in a terminal where the plugin's `bin/`
+is on PATH, or `bash <plugin>/shared/scripts/mg-demo.sh`).
+
+## How it works
+
+- **The North Star.** Every ticket gets one approved block: objective, observable acceptance criteria,
+  out-of-scope, call-sites, edge cases. It's versioned in a local ledger, mirrored on the ticket, and
+  changes only with your approval. Natasha builds to it; Marya judges against it.
+- **Small PRs, by design.** Work is planned as slices: one PR per repo, ≤ ~400 production LOC, one kind
+  of change (refactor, schema, behaviour, UI), each shipping dark or complete.
+  [Why](docs/why-small-prs.md). `mg-state stats` measures your own follow-up-fix rate by PR size.
+- **A ledger per ticket** (`~/.mathewsgirls/tickets/<KEY>/`) holds the North Star versions, PRD,
+  branches, PRs, runs and decisions, so any phase resumes in a fresh session.
+- **Tracker-agnostic.** The agents ask for six operations (fetch, create, north-star, comment, link-pr,
+  upload-image); [an adapter per tracker](shared/trackers) says how. Ticket status is always yours to move.
+- **House patterns first.** Designs cite the existing file they copy; anything new needs your OK.
+- **Real-UI QA only.** No injected scripts or cookies; you sign in yourself. Writes on shared
+  environments need one explicit consent list.
+- **Quota-aware.** On a Claude subscription, an optional statusline lets the budget gate run lean or ask
+  before a phase would exhaust your 5-hour window. On API billing it simply stays out of the way.
+
+## Command-line tools (on the Bash PATH while the plugin is enabled)
+
+| Command | What |
+|---|---|
+| `mg-config` | show/validate the active profile; `slug`, `repo`, `get` helpers |
+| `mg-state` | the only writer of run state and the ticket ledger |
+| `mg-branch` | strict branch names; worktrees from a fresh base with your setup steps |
+| `mg-size` | production LOC / files / modules of a diff, against the budget |
+| `mathewsgirls-progress` | the live milestone rail (`--md` for a paste-able snapshot) |
+| `mathewsgirls-budget` | the quota gate and measured cost per phase |
+| `mathewsgirls-demo` | a fake run to watch |
+
+State lives in `~/.mathewsgirls/` (override with `MG_ROOT`). The profile is found via `MG_PROFILE`, else
+the nearest `.mathewsgirls/` above the current directory, else `~/.mathewsgirls/profile/`.
+
+## Safety rails
+
+The agents never read `.env`/secrets files (they're linked into worktrees by path), never `git add -A`,
+never move ticket status unasked, never write to a shared environment without consent, never approve a
+gate on your behalf, and never put the sensitive data you list in `domain.md` into logs, tickets, PRs or chat.
+
+## License
+
+MIT
