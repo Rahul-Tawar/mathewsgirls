@@ -52,6 +52,27 @@ in the place the team already looks.
 Nobody kept a Claude conversation alive. **The ticket is the memory:** the agents write what was decided onto
 the ticket as they go, and a fresh session picks up where the last one stopped.
 
+## The product-story salon
+
+Before there's a ticket, there's an idea. Four more girls help you work out whether it's worth building
+and how to tell its story, and a running record of the story keeps every decision, open question,
+assumption and rejected hypothesis between sessions:
+
+| | Skill | Mode | Gives you |
+|---|---|---|---|
+| 🕯 | **Lise** — discovery | a vague idea, an industry, a frustration | an ecosystem and opportunity map, evidence-tagged problem statements, who to interview |
+| 💍 | **Julie** — invention | a chosen problem | insights, several genuinely different product concepts, an evidence-based evaluation, a recommendation |
+| 💎 | **Hélène** — story design | a product | the thesis, the product story (before → problem → insight → intervention → transformation → why now → why us), stakeholder narratives |
+| 🗡 | **Vera** — adversarial review | a story, pitch or deck | ranked findings as a skeptical customer, founder and investor, the killer question, a verdict |
+
+```
+/mathewsgirls:product-story <idea>     # picks the right girl, keeps the story's record
+/mathewsgirls:lise | julie | helene | vera <idea or story>
+```
+Every claim is tagged evidence, inference, hypothesis or speculation; no market size, statistic or
+testimonial is ever invented; every critical unknown becomes an experiment. Stories live in
+`~/.mathewsgirls/stories/<name>/`.
+
 ## Install
 
 ```bash
@@ -158,6 +179,11 @@ them over a thousand pages; I gave them a ticket queue.
 - **Marya** (Princess Marya Bolkonskaya) survived geometry lessons from the strictest father in Russian
   literature, and she examines her own conscience more thoroughly than any linter. Nothing gets past her.
   Naturally, she does QA.
+
+In the salon: **Lise** Bolkonskaya, the little princess who chats with every guest at the soirée that opens the novel;
+**Julie** Karagina, the heiress who weighs every suitor; **Hélène** Kuragina, who can hold any room (here, with
+the rule she never had: only true things); and **Vera** Rostova, who says the correct, unwelcome thing at
+the table.
 
 And **mathewsgirls**? Do check it out yourself.
 
