@@ -52,6 +52,35 @@ in the place the team already looks.
 Nobody kept a Claude conversation alive. **The ticket is the memory:** the agents write what was decided onto
 the ticket as they go, and a fresh session picks up where the last one stopped.
 
+## Fewer comments, more of them right
+
+Marya's review isn't one prompt. Two reviewers with different jobs read the diff: one looks for bugs
+visible in the diff alone, the other reads the surrounding code and asks "who calls this?". A validator
+then re-checks every finding against the code and drops anything it can't prove. You get a short list,
+and every item has a file and line, a failure scenario and a proposed fix.
+
+We measured that review step on its own, with no project tuning, on
+[Martian's open Code Review Bench](https://github.com/withmartian/code-review-benchmark): real PRs from
+Sentry, Grafana, Cal.com, Keycloak and Discourse, each with a human-written answer key, scored by an AI judge.
+In a pilot on 5 of its 50 PRs (one per repo, 23 known issues), with Claude Opus 5.5 as the judge:
+
+| | Precision | Recall | F1 |
+|---|---|---|---|
+| **Marya's review** | **38.7%** | 52.2% | **44.4** |
+| CodeRabbit | 31.0% | 56.5% | 40.0 |
+| Claude Code, plain review | 46.7% | 30.4% | 36.8 |
+
+<sub>The CodeRabbit and Claude Code rows are Martian's published results for the same PRs and judge.</sub>
+
+**What it shows.** Marya made 19 false alarms where CodeRabbit made 29, at similar recall. Run as a
+plain review, the same model scores 7.6 F1 points lower; that gap is what the reviewer-plus-validator
+structure adds.
+
+**What it doesn't.** Five PRs is a pilot, not a ranking: per-PR results ranged from 1 of 6 to 5 of 5,
+and the top tool on the full benchmark scored 69.6 on the same PRs. The full 50-PR run is next. Review is
+also only the start of Marya's job. She then fixes only what you pick, test first. She runs the API,
+migrations and the real UI, and after deploy she proves the change is live.
+
 ## The product-story salon
 
 Before there's a ticket, there's an idea. Four more girls help you work out whether it's worth building
