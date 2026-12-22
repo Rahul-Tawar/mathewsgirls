@@ -60,25 +60,30 @@ then re-checks every finding against the code and drops anything it can't prove.
 and every item has a file and line, a failure scenario and a proposed fix.
 
 We measured that review step on its own, with no project tuning, on
-[Martian's open Code Review Bench](https://github.com/withmartian/code-review-benchmark): real PRs from
-Sentry, Grafana, Cal.com, Keycloak and Discourse, each with a human-written answer key, scored by an AI judge.
-In a pilot on 5 of its 50 PRs (one per repo, 23 known issues), with Claude Opus 5.5 as the judge:
+[Martian's open Code Review Bench](https://github.com/withmartian/code-review-benchmark): 50 real PRs
+from Sentry, Grafana, Cal.com, Keycloak and Discourse. Each PR has a human-written answer key, and an AI
+judge scores every review against it. With Claude Opus 5.5 as the judge:
 
-| | Precision | Recall | F1 |
-|---|---|---|---|
-| **Marya's review** | **38.7%** | 52.2% | **44.4** |
-| CodeRabbit | 31.0% | 56.5% | 40.0 |
-| Claude Code, plain review | 46.7% | 30.4% | 36.8 |
+| | Precision | Recall | F1 | Rank (of 28) |
+|---|---|---|---|---|
+| cubic (top of the board) | 63.3% | 63.3% | 63.3 | 1 |
+| **Marya's review** | **45.9%** | **67.1%** | **54.5** | **5** |
+| Claude Code, plain review | 44.2% | 45.6% | 44.9 | 15 |
+| CodeRabbit | 27.0% | 60.8% | 37.4 | 23 |
 
-<sub>The CodeRabbit and Claude Code rows are Martian's published results for the same PRs and judge.</sub>
+<sub>Every row except Marya's is Martian's published result for the same 50 PRs and judge, on the
+benchmark's default ("core") profile.</sub>
 
-**What it shows.** Marya made 19 false alarms where CodeRabbit made 29, at similar recall. Run as a
-plain review, the same model scores 7.6 F1 points lower; that gap is what the reviewer-plus-validator
-structure adds.
+**What it shows.** Marya found 106 of the 158 known issues the default profile counts. Only one tool
+found more (108), and it raised 261 false alarms to Marya's 125. CodeRabbit raised 259 false alarms and
+found 96. Against Claude Code's plain review, Marya finds about half as many issues again, at slightly
+better precision.
 
-**What it doesn't.** Five PRs is a pilot, not a ranking: per-PR results ranged from 1 of 6 to 5 of 5,
-and the top tool on the full benchmark scored 69.6 on the same PRs. The full 50-PR run is next. Review is
-also only the start of Marya's job. She then fixes only what you pick, test first. She runs the API,
+**What it doesn't.** Precision is the weak side. All four tools above Marya find fewer of the known
+issues; they rank higher because they raise fewer false alarms (58 to 97, against her 125). The
+comparison isn't perfectly level either. Marya's findings were judged with Martian's exact judge prompt,
+but run by Claude Code agents, while the published rows come from Martian's own judging pipeline. We
+haven't yet checked that the two give the same verdicts. Review is also only the start of Marya's job. She then fixes only what you pick, test first. She runs the API,
 migrations and the real UI, and after deploy she proves the change is live.
 
 ## The product-story salon
