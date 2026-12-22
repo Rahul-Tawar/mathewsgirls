@@ -1,8 +1,9 @@
 # Changelog
 
 ## Unreleased
-- README: "Fewer comments, more of them right" — how Marya's review works and a 5-PR pilot on Martian's
-  open Code Review Bench (F1 44.4 vs CodeRabbit 40.0 and plain Claude Code 36.8 on the same PRs).
+- README: "Fewer comments, more of them right" — how Marya's review works, measured on all 50 PRs of
+  Martian's open Code Review Bench: F1 54.5 (5th of 28), recall 67.1% (2nd of 28), vs
+  CodeRabbit 37.4 and plain Claude Code 44.9. Replaces the 5-PR pilot numbers.
 - The product-story salon: `product-story` (routing + a story record for iterative refinement), `lise`
   (discovery), `julie` (invention), `helene` (story design) and `vera` (adversarial review) skills.
 
